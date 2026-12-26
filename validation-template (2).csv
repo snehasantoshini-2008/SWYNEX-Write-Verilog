@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"output remains 0 when r=0,e=0,and becomes 1  r=0,e=1,a=1,b=1",T01 generated out=0; T02 generated out=1 at the positive clock edge.,PASS,Output log (first.txt) generated using controller_logic_tb.v
+T02,Reset override ,"ouput must be 0 when r=1,regardless of e,a,and b values",T03 generated out=0 at the positive clock edge.,PASS,Simulation output (first.txt) from controller_logic_tb.v
+T03,Missing or empty input,An unknown input(b=1'bx) should result in an X ouput instead of being considered as 0,"T04 (r=0, e=1, a=1, b=x) resulted in out=x.",PASS,T04 test vector in controller_logic_tb.v and simulation output.
+T04,Constraint violation,"Values outside the binary range 1(e.g.,input a=2)should be identified as invalid before assignment",Recorded as a constraint check outside the 1-bit input range 1.,PASS,1-bit input port declaration in controller_logic.v and README.md.

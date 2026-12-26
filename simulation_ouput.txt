@@ -1,0 +1,6 @@
+case_id | reset enable input_a input_b | out | notes
+T01 	|0|	|0|	|0|	|0|	|0| 	Normal inactive
+T02 	|0|	|1|	|1|	|1|	|1| 	Normal  active
+T03 	|1|	|1|	|1|	|1|	|0| 	reset mode 
+T04 	|0|	|1|	|1|	|x|	|x| 	Missing or invalid input
+testbench.sv:37: $finish called at 46 (1s)12:38 26-12-2026
